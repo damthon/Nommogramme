@@ -27,16 +27,18 @@ def szs():
     """Les seuls profilés laminés du catalogue SZS C5, sans les barres."""
     from nommogramme.profils.chargeur import Catalogue
 
-    barres = {Famille.RND, Famille.VKT, Famille.ROR, Famille.FLA, Famille.FLB}
-    return Catalogue([p for p in charger_csv() if p.famille not in barres])
+    from nommogramme.profils.barres import barres
+
+    calcules = {p.nom for p in barres()}
+    return Catalogue([p for p in charger_csv() if p.nom not in calcules])
 
 
 class TestCatalogue:
     def test_effectif_et_familles(self, szs) -> None:
-        assert len(szs) == 277
+        assert len(szs) == 278  # 277 du C5 + IPE 750×134
         effectifs = {famille: len(szs.famille(famille)) for famille in Famille}
         assert effectifs == {
-            Famille.IPE: 22,
+            Famille.IPE: 23,
             Famille.PEA: 16,
             Famille.INP: 20,
             Famille.HEA: 24,
@@ -102,7 +104,7 @@ class TestPerimetres:
     def test_concordance_avec_um_tabule(self, szs) -> None:
         """La formule géométrique doit retrouver la surface développée du SZS."""
         ecarts = [abs(e) for p in szs if (e := ecart_relatif_um(p)) is not None]
-        assert len(ecarts) == 277
+        assert len(ecarts) == 278
         assert sum(ecarts) / len(ecarts) < 0.01, "écart moyen supérieur à 1 %"
         assert max(ecarts) < 0.04, "un profilé dévie de plus de 4 %"
 

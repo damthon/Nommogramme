@@ -22,7 +22,7 @@ class TestCatalogue:
     def test_effectifs(self) -> None:
         effectifs = {f: len(catalogue.famille(f)) for f in
                      (Famille.RND, Famille.VKT, Famille.ROR, Famille.FLA, Famille.FLB)}
-        assert effectifs == {Famille.RND: 45, Famille.VKT: 39, Famille.ROR: 115,
+        assert effectifs == {Famille.RND: 45, Famille.VKT: 39, Famille.ROR: 251,
                              Famille.FLA: 315, Famille.FLB: 608}
 
     # nom, masse [kg/m], A [mm²], I [10⁶ mm⁴], W_el [10³ mm³], W_pl [10³ mm³],
@@ -37,6 +37,9 @@ class TestCatalogue:
         ("ROR 60.3/5", 6.82, 869, 0.335, 11.1, 15.3, 19.6, 0.189),
         ("ROR 101.6/12.5", 27.5, 3500, 3.54, 69.7, 99.3, 31.8, 0.319),
         ("ROR 152.4/16", 53.8, 6860, 16.16, 212, 299, 48.6, 0.479),
+        ("ROR 219.1/40", 177, 22500, 94.7, 865, 1300, 64.9, 0.688),
+        ("ROR 406.4/60", 513, 65300, 1010, 4960, 7270, 124, 1.28),
+        ("ROR 1016/30", 729, 92900, 11300, 22250, 29170, 349, 3.19),
     ])
     def test_valeurs_tabulees(self, nom, m, A, I, Wel, Wpl, i, Um) -> None:
         p = catalogue[nom]
@@ -47,6 +50,27 @@ class TestCatalogue:
         assert p.Wply * 1e9 / 1e3 == pytest.approx(Wpl, rel=0.01)
         assert p.iz * 1e3 == pytest.approx(i, rel=0.01)
         assert p.Um == pytest.approx(Um, rel=0.01)
+
+    # RRW rectangulaires, p. 70-71 : A [mm²], I_y, I_z [10⁶ mm⁴], W_ply, W_plz
+    # [10³ mm³], I_t [10⁶ mm⁴], U_m [m²/m].
+    @pytest.mark.parametrize("nom, A, Iy, Iz, Wply, Wplz, It, Um", [
+        ("RRW 50/30/3.2", 460, 0.142, 0.0620, 7.25, 5.00, 0.142, 0.152),
+        ("RRW 140/80/10", 3893, 9.08, 3.62, 168, 111, 8.62, 0.414),
+        ("RRW 300/200/10", 9493, 118, 62.8, 956, 721, 129, 0.968),
+        ("RRW 500/300/16", 24301, 818, 368, 4005, 2804, 803, 1.56),
+    ])
+    def test_rrw_rectangulaires(self, nom, A, Iy, Iz, Wply, Wplz, It, Um) -> None:
+        p = catalogue[nom]
+        assert p.A * 1e6 == pytest.approx(A, rel=0.01)
+        assert (p.Iy * 1e6, p.Iz * 1e6) == pytest.approx((Iy, Iz), rel=0.01)
+        assert (p.Wply * 1e6, p.Wplz * 1e6) == pytest.approx((Wply, Wplz), rel=0.01)
+        assert p.It * 1e6 == pytest.approx(It, rel=0.01)
+        assert p.Um == pytest.approx(Um, rel=0.01)
+        assert p.iz == pytest.approx((p.Iz / p.A) ** 0.5)
+
+    def test_ipe_750x134(self) -> None:
+        p = catalogue["IPE 750.134"]
+        assert (p.h, p.b, p.A) == pytest.approx((0.750, 0.264, 0.0171))
 
     @pytest.mark.parametrize("nom, masse", [
         ("FLA 20/4", 0.63), ("FLA 100/10", 7.85), ("FLA 150/100", 118),

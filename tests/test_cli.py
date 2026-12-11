@@ -12,7 +12,7 @@ class TestProfils:
         assert main(["profils", "--famille", "IPE"]) == 0
         sortie = capsys.readouterr().out
         assert "IPE300" in sortie
-        assert "22 profilés" in sortie
+        assert "23 profilés" in sortie
 
     def test_filtre_par_nom(self, capsys) -> None:
         assert main(["profils", "--nom", "HEB 300"]) == 0

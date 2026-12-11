@@ -8,8 +8,9 @@ Deux familles de sections : les **277 profilés laminés** du catalogue SZS C5,
 et les **sections reconstituées soudées** — caisson rectangulaire ou profilé en
 H à semelles éventuellement inégales — dont vous donnez les cotes et que l'outil
 dessine à l'échelle. S'y ajoutent les **barres et tubes** des Stahlbau-Tabellen
-SZS — ronds RND, carrés VKT, tubes ronds ROR, plats FLA et larges plats FLB —
-calculés depuis leurs cotes. Une tige se vérifie avec un rond RND et une
+SZS — ronds RND, carrés VKT, tubes ronds ROR (Ø 21,3 à 1016), RRW
+rectangulaires, plats FLA et larges plats FLB — calculés depuis leurs cotes
+(EN 10210-2 pour les profils creux). Une tige se vérifie avec un rond RND et une
 **classe de boulon** (4.6, 5.6, 8.8, 10.9) : la résistance chute alors par
 k_b,θ (EN 1993-1-2 tab. D.1), sur la section brute.
 
@@ -518,7 +519,8 @@ normative. La note de calcul indique l'instant où la protection est perdue.
 ## Données
 
 `Profilé SZS.xlsx` — les 277 profilés du catalogue SZS C5 : IPE, PEA, INP,
-HEA, HEB, HEM, HHD, HL et tubes RRW. Le classeur est converti une fois pour
+HEA, HEB, HEM, HHD, HL et tubes RRW carrés, plus l'IPE 750×134 et, à la suite,
+les barres et tubes de `profils.barres` (1661 lignes en tout). Le classeur est converti une fois pour
 toutes en un CSV normalisé, versionné dans
 `src/nommogramme/data/profils_szs.csv`. Pour le régénérer après modification
 du classeur :
