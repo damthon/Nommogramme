@@ -315,9 +315,10 @@ def _corriger_rayon_giration_profils_creux(
     recopiée en dur au lieu d'être calculée. Le contrôle i = √(I/A) de
     ``coherence.auditer`` détecte l'anomalie sur 106 des 108 lignes.
 
-    La correction est sans ambiguïté : tous les tubes du catalogue sont
-    carrés, donc I_z = I_y et i_z = i_y = √(I_z/A). La valeur tabulée est
-    conservée dans ``Profil.iz_tabule`` pour mémoire.
+    La correction est sans ambiguïté : les tubes concernés sont carrés, donc
+    I_z = I_y et i_z = i_y = √(I_z/A). Les RRW rectangulaires ajoutés depuis
+    (calculés par ``barres.creux``) ont un i_z juste et ne sont pas touchés.
+    La valeur tabulée est conservée dans ``Profil.iz_tabule`` pour mémoire.
 
     Elle s'applique à **toute la famille**, sans condition d'écart. Le premier
     tube de la série porte par construction la bonne valeur, et deux autres
@@ -333,7 +334,7 @@ def _corriger_rayon_giration_profils_creux(
     L'autre anomalie du catalogue, l'I_z du HHD 320.74, est de nature inverse
     et relève de ``_corriger_inertie_faible``.
     """
-    if famille is not Famille.RRW:
+    if famille is not Famille.RRW or brut.get("h") != brut.get("b"):
         return None
 
     iz_tabule = brut.get("iz")

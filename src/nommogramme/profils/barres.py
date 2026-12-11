@@ -68,7 +68,68 @@ _ROR: dict[float, tuple[float, ...]] = {
     133.0: (4.0, 4.5, 7.1, 10.0, 16.0),
     139.7: (4.0, 4.5, 7.1, 10.0, 16.0),
     152.4: (4.0, 4.5, 5.0, 7.1, 10.0, 16.0),
-    159.0: (4.0, 4.5),
+    159.0: (4.0, 4.5, 5.0, 7.1, 10.0, 16.0),
+    # pages 62-63
+    165.1: (4.5, 5.0, 7.1, 16.0),
+    168.3: (4.0, 4.5, 5.0, 7.1, 10.0, 16.0),
+    177.8: (4.5, 5.0, 5.6, 10.0, 16.0, 25.0),
+    193.7: (4.5, 5.6, 6.3, 10.0, 16.0, 25.0),
+    219.1: (4.5, 6.3, 7.1, 10.0, 25.0, 40.0),
+    244.5: (5.0, 6.3, 7.1, 10.0, 25.0, 40.0),
+    267.0: (6.3, 7.1, 10.0, 25.0),
+    273.0: (5.0, 6.3, 7.1, 10.0, 25.0, 40.0),
+    298.5: (7.1, 8.0, 10.0, 16.0, 25.0, 40.0),
+    323.9: (5.6, 7.1, 8.0, 10.0, 16.0, 25.0, 40.0),
+    355.6: (5.6, 8.0, 8.8, 10.0, 16.0, 25.0, 40.0),
+    368.0: (8.0, 8.8, 10.0, 16.0, 25.0, 40.0),
+    406.4: (6.3, 8.8, 10.0, 12.5, 16.0, 25.0, 40.0, 60.0),
+    419.0: (10.0, 11.0, 16.0, 25.0, 40.0),
+    457.0: (6.3, 10.0, 11.0, 20.0, 40.0, 60.0),
+    508.0: (6.3, 11.0, 12.5, 20.0, 40.0, 60.0),
+    559.0: (6.3, 12.5, 14.2, 20.0, 40.0, 60.0),
+    610.0: (6.3, 10.0, 12.5, 14.2, 20.0, 40.0, 60.0),
+    660.0: (7.1, 14.2, 20.0, 40.0),
+    711.0: (7.1, 10.0, 20.0, 30.0),
+    762.0: (10.0, 20.0, 30.0),
+    813.0: (8.0, 10.0, 20.0, 30.0),
+    864.0: (10.0, 20.0, 30.0),
+    914.0: (10.0, 20.0, 30.0),
+    1016.0: (10.0, 20.0, 30.0),
+}
+
+# RRW rectangulaires finis à chaud, (h, b) → épaisseurs t ; pages 70-71. Les
+# carrés (p. 68-69) sont, eux, recopiés du livre dans le classeur.
+_RRW_RECT: dict[tuple[float, float], tuple[float, ...]] = {
+    (50, 30): (3.2, 4.0, 5.0),
+    (60, 40): (3.0, 4.0, 5.0, 6.3),
+    (70, 40): (4.0,),
+    (80, 40): (3.2, 4.0, 5.0, 6.3, 8.0),
+    (80, 60): (6.3,),
+    (90, 50): (3.2, 3.6, 4.0, 5.0, 6.3, 8.0),
+    (100, 50): (3.0, 4.0, 4.5, 5.0, 6.3, 8.0),
+    (100, 60): (3.6, 4.5, 5.0, 6.3, 8.0),
+    (100, 80): (6.0,),
+    (110, 60): (3.6, 4.5, 7.1),
+    (120, 60): (3.6, 4.0, 4.5, 5.0, 6.3, 8.0, 10.0),
+    (120, 80): (5.0, 6.3, 8.0, 10.0),
+    (140, 70): (4.0, 5.0, 6.3, 7.1),
+    (140, 80): (4.0, 5.0, 6.3, 8.0, 10.0),
+    (150, 50): (4.0, 6.0),
+    (150, 100): (5.0, 6.3, 8.0, 10.0, 12.5),
+    (160, 80): (5.0, 6.3, 8.0, 10.0, 12.5),
+    (160, 90): (4.0, 5.6, 7.1, 10.0),
+    (180, 100): (5.6, 7.1, 10.0),
+    (200, 100): (5.0, 6.3, 8.0, 10.0, 12.5, 16.0, 17.5),
+    (200, 120): (5.0, 6.3, 8.0, 10.0, 12.5),
+    (220, 120): (6.3, 8.0, 10.0, 12.5, 17.5),
+    (250, 150): (5.0, 6.3, 8.0, 10.0, 12.5, 16.0),
+    (260, 140): (6.3, 8.0, 10.0, 12.5),
+    (260, 180): (6.3, 8.0, 10.0, 12.5),
+    (300, 200): (6.3, 8.0, 10.0, 12.5, 16.0, 17.5),
+    (400, 200): (7.1, 8.0, 10.0, 12.5, 16.0),
+    (450, 250): (8.0, 10.0, 12.5, 16.0),
+    (500, 200): (12.5, 16.0),
+    (500, 300): (10.0, 12.5, 16.0),
 }
 
 _EPAISSEURS_PLATS = (4, 5, 6, 8, 10, 12, 15, 16, 18, 20, 25, 30, 35, 40, 45, 50,
@@ -149,6 +210,48 @@ def tube(D_mm: float, t_mm: float) -> Profil:
     )
 
 
+def creux(h_mm: float, b_mm: float, t_mm: float) -> Profil:
+    """Profil creux rectangulaire fini à chaud h × b × t, axe fort parallèle à b.
+
+    Formules de l'EN 10210-2, annexe B : rayons d'angle r_o = 1,5·t à
+    l'extérieur et r_i = t à l'intérieur. Le champ ``r`` reçoit 2·t, la
+    convention du chargeur pour les RRW (périmètre, classification).
+    """
+    h, b, t = mm(h_mm), mm(b_mm), mm(t_mm)
+    ro, ri = 1.5 * t, t
+    e = (10.0 - 3.0 * math.pi) / (12.0 - 3.0 * math.pi)  # centre d'un écoinçon
+
+    def ecoincon(R: float) -> tuple[float, float]:
+        """Aire et inertie propre de l'écoinçon d'un angle de rayon R."""
+        return (R**2 * (1.0 - math.pi / 4.0),
+                R**4 * (1.0 / 3.0 - math.pi / 16.0 - 1.0 / (36.0 * (1.0 - math.pi / 4.0))))
+
+    (Ao, Io), (Ai, Ii) = ecoincon(ro), ecoincon(ri)
+
+    def flexion(H: float, B: float) -> tuple[float, float]:
+        """I et W_pl autour de l'axe parallèle à B."""
+        do, di = H / 2.0 - e * ro, H / 2.0 - t - e * ri
+        I = (B * H**3 - (B - 2 * t) * (H - 2 * t) ** 3) / 12.0 \
+            - 4.0 * (Io + Ao * do**2) + 4.0 * (Ii + Ai * di**2)
+        W_pl = (B * H**2 - (B - 2 * t) * (H - 2 * t) ** 2) / 4.0 - 4.0 * Ao * do + 4.0 * Ai * di
+        return I, W_pl
+
+    A = b * h - (b - 2 * t) * (h - 2 * t) - 4.0 * Ao + 4.0 * Ai
+    Iy, Wply = flexion(h, b)
+    Iz, Wplz = flexion(b, h)
+    Rc = (ro + ri) / 2.0
+    p_moyen = 2.0 * ((b - t) + (h - t)) - 2.0 * Rc * (4.0 - math.pi)
+    A_moyenne = (b - t) * (h - t) - Rc**2 * (4.0 - math.pi)
+    return Profil(
+        nom=f"RRW {_cote(h_mm)}/{_cote(b_mm)}/{_cote(t_mm)}", famille=Famille.RRW,
+        masse=_RHO * A, A=A, h=h, b=b, tw=t, tf=t, r=2.0 * t,
+        Iy=Iy, Iz=Iz, Wely=Iy / (h / 2.0), Wply=Wply, Welz=Iz / (b / 2.0), Wplz=Wplz,
+        iy=math.sqrt(Iy / A), iz=math.sqrt(Iz / A),
+        Um=2.0 * (h + b) - (8.0 - 2.0 * math.pi) * ro,
+        It=t**3 * p_moyen / 3.0 + 4.0 * A_moyenne**2 * t / p_moyen,
+    )
+
+
 def plat(b_mm: float, t_mm: float, famille: Famille = Famille.FLA) -> Profil:
     """Plat b × t, debout : axe fort parallèle à t."""
     b, t = mm(b_mm), mm(t_mm)
@@ -176,4 +279,5 @@ def barres() -> list[Profil]:
         for t in _EPAISSEURS_PLATS if t <= t_max
     ]
     profils += [plat(b, t, Famille.FLB) for b in _FLB for t in _EPAISSEURS_PLATS]
+    profils += [creux(h, b, t) for (h, b), epaisseurs in _RRW_RECT.items() for t in epaisseurs]
     return profils

@@ -473,8 +473,9 @@ class TestCoherenceDuCatalogue:
 
     def test_tubes_carres_iy_egale_iz(self, cat) -> None:
         """Tous les RRW du catalogue sont carrés : la correction est licite."""
-        for profil in cat.famille("RRW"):
-            assert profil.h == pytest.approx(profil.b)
+        carres = [p for p in cat.famille("RRW") if p.h == p.b]
+        assert len(carres) == 108
+        for profil in carres:
             assert profil.iz == pytest.approx(profil.iy, rel=1e-9)
 
     def test_audit_ne_laisse_plus_d_anomalie(self, cat) -> None:
